@@ -30,21 +30,19 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             @NonNull HttpServletResponse response, // create a response with new data
             @NonNull FilterChain filterChain // chain of responsibility DP, it contains a list of other filters that we need within the chain
     ) throws ServletException, IOException {
-        final String authHeader = request.getHeader("Authorization"); //this header contains the JWT "Bearer" token
+
+        final String authHeader = request.getHeader("Authorization");
         final String jwt;
         final String email;
-        // check JWT Token
         if (authHeader == null || !authHeader.startsWith("Bearer ")){
-            //the Bearer Token starts with the keyword "Bearer "
             filterChain.doFilter(request, response);
             return;
         }
-        jwt = authHeader.substring(7); //len("Bearer ")=7
+        jwt = authHeader.substring(7);
         //extract the mail from the JWT token, we need a class that can manipulate the JWT Token, the JwtService
         email = jwtService.extractMail(jwt);
         // check if email is null or the user is already authenticated
         if (email!=null && SecurityContextHolder.getContext().getAuthentication()==null){
-            // we need to get the user from the DB
             UserDetails userDetails = this.userDetailsService.loadUserByUsername(email);
             if (jwtService.validateToken(jwt, userDetails)) {
                 // if the token is valid, we have to update the security context
@@ -61,4 +59,11 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         }
         filterChain.doFilter(request, response); // calling the next filter
     }
+
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        String path = request.getServletPath();
+        return path.startsWith("/api/v1/auth/");
+    }
+
 }
