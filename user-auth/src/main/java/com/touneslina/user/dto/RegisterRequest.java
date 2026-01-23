@@ -1,4 +1,4 @@
-package com.touneslina.user.authentication;
+package com.touneslina.user.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class RegisterRequest {
 
-    private String nom;
+    private String name;
     private String email;
-    private String motDePasse;
+    private String password;
 }

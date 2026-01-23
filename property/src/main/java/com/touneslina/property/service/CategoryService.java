@@ -1,13 +1,11 @@
 package com.touneslina.property.service;
 
 import com.touneslina.property.entity.CategoryEntity;
-import com.touneslina.property.entity.CategoryStatus;
 import com.touneslina.property.repository.CategoryRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
-import static com.touneslina.property.entity.CategoryStatus.DELETED;
 
 @Service
 @AllArgsConstructor
@@ -41,7 +39,7 @@ public class CategoryService {
     public Boolean deleteCategory(long idCategory){
         CategoryEntity category = getCategoryById(idCategory);
         if(category!=null) {
-            category.setStatus(DELETED);
+            category.setStatus(false);
             saveCategory(category);
             return true;
         }

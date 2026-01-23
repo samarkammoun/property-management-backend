@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-import static com.touneslina.loan.entity.LoanStatus.CANCELED;
+import static com.touneslina.loan.entity.enums.LoanStatus.CANCELED;
 
 @Service
 @AllArgsConstructor

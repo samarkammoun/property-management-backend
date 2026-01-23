@@ -17,6 +17,7 @@ public class JwtAuthFilter implements GlobalFilter {
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
+        System.out.println(">>> LoggingFilter triggered for: " + exchange.getRequest().getURI());
         ServerHttpRequest request = exchange.getRequest();
 
         // Skip public endpoints (like login/register)
@@ -26,17 +27,19 @@ public class JwtAuthFilter implements GlobalFilter {
 
         // Get Authorization header
         String authHeader = request.getHeaders().getFirst(HttpHeaders.AUTHORIZATION);
+        System.out.println("authHeader: "+authHeader);
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED);
             return exchange.getResponse().setComplete();
         }
 
         String token = authHeader.substring(7);
+        System.out.println("Extracted token: " + token);
 
         try {
             // Validate JWT
             // same as in auth-service
-            String secretKey = "w7rX8Zq+2qf9Jt3U6kV1H8b2l3T0pF4mQyN5vR0s1xE=";
+            String secretKey = "69e6af65d3a16cd7580ce6b4a6b5e1d1af468a8e7ed4ee26a3fb8a831cebef4c";
             Jwts.parserBuilder()
                     .setSigningKey(Keys.hmacShaKeyFor(secretKey.getBytes()))
                     .build()
@@ -47,6 +50,7 @@ public class JwtAuthFilter implements GlobalFilter {
 
         } catch (JwtException e) {
             // Invalid token
+            e.printStackTrace();
             exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED);
             return exchange.getResponse().setComplete();
         }

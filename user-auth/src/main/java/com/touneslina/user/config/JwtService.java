@@ -18,7 +18,7 @@ import java.util.function.Function;
 @Service
 public class JwtService {
 
-    private static final String SECRET_KEY= "w7rX8Zq+2qf9Jt3U6kV1H8b2l3T0pF4mQyN5vR0s1xE="; // minimum 256 bits for the scret key
+    private static final String SECRET_KEY= "69e6af65d3a16cd7580ce6b4a6b5e1d1af468a8e7ed4ee26a3fb8a831cebef4c"; // minimum 256 bits for the secret key
 
     public String extractMail(String token) {
         return extractClaim(token, Claims::getSubject); // Claims::getSubject is a method reference as claims -> claims.getSubject()
@@ -39,11 +39,22 @@ public class JwtService {
                 .setClaims(extraClaims)
                 .setSubject(userDetails.getUsername()) // for Spring the UserName is the identifier, for us, it's the email
                 .setIssuedAt(new Date(System.currentTimeMillis()))
-                .setExpiration(new Date(System.currentTimeMillis()+1000*60*24))
+                .setExpiration(new Date(System.currentTimeMillis()+1000*60*15)) // 15 minutes
                 .signWith(getSingInKey(), SignatureAlgorithm.HS256)
                 .compact(); // will generate and return the token
                 // generated a token out of the UserDetails and the extraClaims
     }
+
+    public String generateRefreshToken(UserDetails userDetails) {
+        return Jwts
+                .builder()
+                .setSubject(userDetails.getUsername())
+                .setIssuedAt(new Date(System.currentTimeMillis()))
+                .setExpiration(new Date(System.currentTimeMillis() + 1000L * 60 * 60 * 24 * 7)) // 7 days
+                .signWith(getSingInKey(), SignatureAlgorithm.HS256)
+                .compact();
+    }
+
 
     // a method to validate a token
     public boolean validateToken(String token, UserDetails userDetails) {

@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-import static com.touneslina.property.entity.PropertyStatus.DELETED;
+import static com.touneslina.property.entity.enums.PropertyStatus.DELETED;
 
 @Service
 @AllArgsConstructor

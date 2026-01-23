@@ -1,10 +1,9 @@
 package com.touneslina.user.controller;
 
-import com.touneslina.user.authentication.ChangePasswordRequest;
+import com.touneslina.user.dto.ChangePasswordRequest;
 import com.touneslina.user.entity.UserEntity;
 import com.touneslina.user.service.UserService;
 import lombok.AllArgsConstructor;
-import lombok.Getter;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;

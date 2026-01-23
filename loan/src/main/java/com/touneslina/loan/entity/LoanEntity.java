@@ -1,5 +1,6 @@
 package com.touneslina.loan.entity;
 
+import com.touneslina.loan.entity.enums.LoanStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

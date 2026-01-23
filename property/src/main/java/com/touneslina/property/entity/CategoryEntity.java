@@ -21,8 +21,7 @@ public class CategoryEntity {
     @Column(nullable=false)
     private String name;
     private String description;
-    @Enumerated(EnumType.STRING)
-    private CategoryStatus status;
+    private boolean status;
     @OneToMany(mappedBy = "category")
     @JsonIgnore
     private List<PropertyEntity> properties;

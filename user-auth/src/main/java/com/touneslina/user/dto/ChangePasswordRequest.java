@@ -1,4 +1,4 @@
-package com.touneslina.user.authentication;
+package com.touneslina.user.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

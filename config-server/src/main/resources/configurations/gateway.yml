@@ -10,15 +10,16 @@ spring:
   cloud:
     gateway:
       routes:
-        - id: properties
-          uri: http://localhost:8091
-          predicates:
-            - Path=/api/v1/properties/**
-        - id: categories
-          uri: http://localhost:8091
-          predicates:
-            - Path=/api/v1/categories/**
         - id: users
           uri: http://localhost:8090
           predicates:
             - Path=/api/v1/auth/**
+        - id: properties
+          uri: http://localhost:8091
+          predicates:
+            - Path=/api/v1/properties/**
+            - Path=/api/v1/categories/**
+        - id: loans
+          uri: http://localhost:8092
+          predicates:
+            - Path=/api/v1/loans/**

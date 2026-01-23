@@ -1,5 +1,7 @@
 package com.touneslina.property.entity;
 
+import com.touneslina.property.entity.enums.PropertyAcquisitionValue;
+import com.touneslina.property.entity.enums.PropertyStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

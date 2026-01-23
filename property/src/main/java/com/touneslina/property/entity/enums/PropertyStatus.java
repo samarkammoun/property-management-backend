@@ -1,4 +1,4 @@
-package com.touneslina.property.entity;
+package com.touneslina.property.entity.enums;
 
 public enum PropertyStatus {
     AVAILABLE,

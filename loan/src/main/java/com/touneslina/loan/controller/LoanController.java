@@ -40,16 +40,6 @@ public class LoanController {
         return ResponseEntity.ok(loans);
     }
 
-    @PutMapping("/cancel/{idLoan}")
-    public ResponseEntity<Void> cancelLoan(@PathVariable long idLoan){
-        boolean canceled = loanService.cancelLoan(idLoan);
-        if (canceled) {
-            return ResponseEntity.ok().build();
-        } else {
-            return ResponseEntity.notFound().build();
-        }
-    }
-
     @GetMapping("/find/{idLoan}")
     public ResponseEntity<LoanEntity> findById(@PathVariable long idLoan){
         LoanEntity loan = loanService.findLoanById(idLoan);

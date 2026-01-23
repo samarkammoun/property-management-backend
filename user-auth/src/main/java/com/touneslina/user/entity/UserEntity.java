@@ -1,5 +1,6 @@
 package com.touneslina.user.entity;
 
+import com.touneslina.user.entity.enums.Role;
 import jakarta.persistence.*;
 import lombok.*;
 import org.springframework.security.core.GrantedAuthority;
@@ -18,8 +19,8 @@ public class UserEntity implements UserDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private long id;
-    private String nom;
-    private String motDePasse;
+    private String name;
+    private String password;
     private String email;
     @Enumerated(EnumType.STRING)
     private Role role;
@@ -31,12 +32,12 @@ public class UserEntity implements UserDetails {
 
     @Override
     public String getPassword() {
-        return motDePasse;
+        return password;
     }
 
     @Override
     public String getUsername() {
-        return nom;
+        return email;
     }
 
     @Override

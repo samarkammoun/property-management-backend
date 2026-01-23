@@ -1,12 +1,10 @@
 package com.touneslina.user.service;
 
 
-import com.touneslina.user.authentication.ChangePasswordRequest;
+import com.touneslina.user.dto.ChangePasswordRequest;
 import com.touneslina.user.entity.UserEntity;
 import com.touneslina.user.repository.UserRepository;
 import lombok.AllArgsConstructor;
-import org.apache.coyote.Response;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -25,7 +23,7 @@ public class UserService {
         UserEntity user = userRepository.findById(userId).orElse(null);
         if (user!=null){
             user.setEmail(updatedUser.getEmail());
-            user.setNom(updatedUser.getNom());
+            user.setName(updatedUser.getName());
             return  user;
         }
         return null;
@@ -37,7 +35,7 @@ public class UserService {
        if (!passwordEncoder.matches(request.getOldPassword(), user.getPassword())){
            throw new RuntimeException("Old password is incorrect");
        }
-       user.setMotDePasse(passwordEncoder.encode(request.getNewPassword()));
+       user.setPassword(passwordEncoder.encode(request.getNewPassword()));
        userRepository.save(user);
     }
 }
